@@ -78,8 +78,8 @@ if (ranks) {
     (date, i) => dayNumber(date) - dayNumber(dates[0]) + (date === dates[i - 1] ? 0.5 : 0)
   );
   const lastDay = days[days.length - 1];
-  const shortDate = (date) =>
-    new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const shortDate = (date) => `${Number(date.slice(8))} ${months[Number(date.slice(5, 7)) - 1]}`;
 
   const tip = document.createElement("div");
   tip.className = "ranks__tip";
